@@ -1,0 +1,13 @@
+{
+  "lastChangelogVersion": "1.7.0",
+  "shellPath": "~/AppData/Local/Microsoft/WindowsApps/pwsh.exe",
+  "defaultProvider": "sensenova",
+  "defaultModel": "sensenova-6.8-flash",
+  "enabledModels": [
+    "sensenova/*",
+    "openrouter/free",
+    "volcengine-plan/*"
+  ],
+  "defaultThinkingLevel": "high",
+  "theme": "dark"
+}

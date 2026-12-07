@@ -1,0 +1,18 @@
+" IdeaVim 独立配置，不再 source ~/.vimrc。
+" 原因：.vimrc 里的 <SID>、:syntax、plug#begin、LSP autocmd 等是 Vim 专属语法，
+" IdeaVim 不支持（<SID> 会直接抛 "not supported"），整份 source 只会在 idea.log 刷警告。
+" 原则：Vim / Vimscript 以 vim/.vimrc 为准，IdeaVim 只保留它真正支持的少量设置。
+
+let mapleader = " "
+set number
+set relativenumber
+set clipboard=unnamed
+set ignorecase
+set smartcase
+
+" 【Win专属】keep_input_source_* 是 IdeaVim 的 Windows 输入法布局句柄(HKL)变量：
+"   0x0409 = 英文(en-US)、0x0804 = 中文(zh-CN)，靠这组数值切换输入法；其他平台无此机制。
+" keep-english-in-normal-and-restore-in-insert 也是配合它的 Windows 专属行为。
+" set keep-english-in-normal-and-restore-in-insert
+" let keep_input_source_in_normal = "0x0409"
+" let keep_input_source_in_insert = "0x0804"

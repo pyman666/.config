@@ -1,0 +1,178 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "shell": "pwsh",
+  "model": "sensenova/sensenova-6.8-flash",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "providers": {
+    "sensenova": {
+      "name": "SenseNova",
+      "env": [
+        "SENSENOVA_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://token.sensenova.ai/v1"
+      },
+      "models": {
+        "sensenova-6.8-flash": {
+          "name": "SenseNova 6.8 Flash",
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "body": {
+            "effort": "high"
+          }
+        },
+        "sensenova-6.8-flash-lite": {
+          "name": "SenseNova 6.8 Flash Lite",
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "body": {
+            "effort": "high"
+          }
+        }
+      }
+    },
+    "volcengine-plan": {
+      "name": "Volcano Engine",
+      "env": [
+        "VOLCENGINE_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://ark.cn-beijing.volces.com/api/plan/v3"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "deepseek-v4.1-flash",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          }
+        },
+        "glm-5.3-flash": {
+          "name": "glm-5.3-flash",
+          "capabilities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "limit": {
+            "context": 1024000,
+            "output": 65536
+          }
+        }
+      }
+    },
+    "dashscope": {
+      "name": "DashScope",
+      "env": [
+        "DASHSCOPE_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      },
+      "models": {
+        "qwen3.8-flash": {
+          "name": "Qwen3.8 Flash",
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 983616,
+            "output": 131072
+          },
+          "body": {
+            "effort": "xhigh"
+          }
+        },
+        "qwen3.7-max": {
+          "name": "Qwen3.7 Max",
+          "body": {
+            "thinking": {
+              "type": "enabled",
+              "budgetTokens": 8192
+            }
+          }
+        },
+        "deepseek-v4-flash-0731": {
+          "name": "DeepSeek V4 Flash 0731"
+        },
+        "glm-5.2": {
+          "name": "GLM-5.2",
+          "body": {
+            "thinking": {
+              "type": "enabled",
+              "budgetTokens": 8192
+            }
+          }
+        },
+        "kimi-k3": {
+          "name": "Kimi K3",
+          "body": {
+            "thinking": {
+              "type": "enabled",
+              "budgetTokens": 8192
+            }
+          }
+        }
+      }
+    }
+  },
+  "watcher": {
+    "ignore": [
+      ".git/**",
+      ".venv/**",
+      "__pycache__/**",
+      ".pytest_cache/**",
+      ".mypy_cache/**",
+      ".ruff_cache/**",
+      "dist/**",
+      "build/**",
+      "target/**",
+      "node_modules/**"
+    ]
+  },
+  "agents": {
+    "explore": {
+      "disabled": false
+    },
+    "general": {
+      "disabled": false
+    },
+    "title": {
+      "model": "sensenova/sensenova-6.8-flash"
+    }
+  }
+}

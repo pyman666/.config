@@ -1,0 +1,55 @@
+# herdr 配置 — 参考 craftzdog/dotfiles，做 Windows 适配
+# 真实生效路径：%APPDATA%\herdr\config.toml（即 C:\Users\<user>\AppData\Roaming\herdr\config.toml）
+# 改完执行 `herdr server reload-config` 热重载，无需重启。
+
+onboarding = false
+
+[terminal]
+default_shell = "pwsh"
+new_cwd = "follow"     # 新 pane 继承当前目录
+
+[ui]
+agent_panel_sort = "spaces"
+show_agent_labels_on_pane_borders = true
+status_indicators = "symbols"
+
+pane_gaps = true                    # pane 紧贴，不留缝隙
+hide_tab_bar_when_single_tab = false # 始终显示 tab bar（单 tab 时也显示，方便发现加 tab 入口）
+tab_bar_position = "top"            # tab bar 放顶部
+
+[theme]
+name = "tokyo-night"
+auto_switch = false
+
+[update]
+channel = "stable"
+
+[keys]
+prefix = "ctrl+b"
+
+# 直接 resize（官方 resize_pane_* 空槽，tmux-pain-control 风格）
+resize_pane_left = "ctrl+shift+h"
+resize_pane_down = "ctrl+shift+j"
+resize_pane_up = "ctrl+shift+k"
+resize_pane_right = "ctrl+shift+l"
+
+# 直接移动 tab 顺序（官方 move_tab_* 空槽）
+move_tab_previous = "ctrl+shift+left"
+move_tab_next = "ctrl+shift+right"
+
+# 在浮层里打开当前目录的 lazygit
+# 默认 prefix+g 已被 goto 占用，故用 popup；Windows 下 cmd.exe 换盘符需 cd /d
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = 'cd /d "%HERDR_ACTIVE_PANE_CWD%" && lazygit'
+width = "80%"
+height = "80%"
+
+# 用资源管理器打开当前目录
+# 默认 prefix+o 已被 open_notification_target 占用，故换 prefix+shift+o
+[[keys.command]]
+key = "prefix+shift+o"
+type = "shell"
+command = 'explorer "%HERDR_ACTIVE_PANE_CWD%"'
+

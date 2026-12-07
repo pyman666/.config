@@ -1,0 +1,68 @@
+# ~/.config/ghostty/config
+# Ghostty 1.4.0 配置
+
+# ---------- 字体 ----------
+# 用已安装的 Nerd Font, vim-airline 等图标才能正常显示
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 14
+# macOS 上把字体加粗一点, 小字号更清晰
+font-thicken = true
+
+# ---------- 配色 (gruvbox dark, 与 vim 主题呼应) ----------
+background = #282828
+foreground = #ebdbb2
+cursor-color = #ebdbb2
+cursor-style = block
+cursor-style-blink = false
+selection-background = #504945
+selection-foreground = #ebdbb2
+
+# ---------- 窗口 ----------
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+window-padding-color = background
+window-save-state = always
+confirm-close-surface = false
+mouse-hide-while-typing = true
+# 标签栏放在标题栏里
+macos-titlebar-style = tabs
+# 把 Option 键当 Alt 用 (vim 里 Alt 组合键必需)
+macos-option-as-alt = true
+
+# ---------- 快捷键 ----------
+# Cmd+N: 新建标签页(默认是新建窗口)
+keybind = super+n=new_tab
+# 新建窗口保留在 Cmd+Shift+N
+keybind = super+shift+n=new_window
+# 以下都是 Ghostty 默认绑定，不用重复写（ghostty +list-keybinds 可确认）：
+# Cmd+1..8 -> goto_tab:1..8，Cmd+9 -> last_tab
+# Cmd+T -> new_tab，且新标签默认继承当前工作目录（tab-inherit-working-directory）
+
+# ---------- 滚动 ----------
+# 1.4.0 字段名为 scrollback-limit-bytes, 默认已是 50MB
+scrollback-limit-bytes = 50000000
+
+# ---------- 剪贴板 ----------
+copy-on-select = clipboard
+clipboard-read = allow
+clipboard-write = allow
+
+# ---------- shell 集成 ----------
+# 让 zsh 获得命令标记/按命令跳转/标题更新等能力
+shell-integration = detect
+shell-integration-features = cursor,sudo,title
+
+# ---------- 其它 ----------
+# 窗口不在前台时, 命令跑完发系统通知
+notify-on-command-finish = unfocused
+# 按住 Cmd 点链接可直接打开
+link-url = true
+
+# ---------- 快捷下拉终端 (可选, 需给 Ghostty 辅助功能权限) ----------
+# 取消下面一行注释并重启 Ghostty, 之后 Cmd+` 可呼出/隐藏下拉终端
+# keybind = global:cmd+grave_accent=toggle_quick_terminal
+
+# 提示: Ghostty 默认 TERM=xterm-ghostty。若 ssh 到老服务器提示 terminfo 不认识,
+# 可取消下面一行改用通用类型 (会少一点本地特性, 但兼容性最好)
+# term = xterm-256color
