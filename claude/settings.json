@@ -8,10 +8,14 @@
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
-    "CLAUDE_CODE_USE_POWERSHELL_TOOL": "1",
     "DISABLE_AUTOUPDATER": "1"
   },
+  "disableDeepLinkRegistration": true,
   "includeCoAuthoredBy": false,
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "permissions": {
     "allow": [
       "Bash(git *)",
@@ -21,29 +25,11 @@
       "PowerShell(git *)",
       "PowerShell(python *)",
       "PowerShell(pytest *)",
-      "PowerShell(pip *)",
-      "Read(*)",
-      "Edit(*)",
-      "Write(*)"
+      "PowerShell(pip *)"
     ],
     "deny": []
   },
   "model": "opus",
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"~/.claude/hooks/herdr-agent-state.ps1\" session",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  },
-  "defaultShell": "powershell",
   "enabledPlugins": {
     "jdtls-lsp@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,

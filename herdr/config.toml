@@ -1,21 +1,20 @@
-# herdr 配置 — 参考 craftzdog/dotfiles，做 Windows 适配
+# herdr 配置 — 参考 craftzdog/dotfiles
 # 真实生效路径：%APPDATA%\herdr\config.toml（即 C:\Users\<user>\AppData\Roaming\herdr\config.toml）
 # 改完执行 `herdr server reload-config` 热重载，无需重启。
 
 onboarding = false
 
 [terminal]
-default_shell = "pwsh"
-new_cwd = "follow"     # 新 pane 继承当前目录
+new_cwd = "follow" # 新 pane 继承当前目录
 
 [ui]
 agent_panel_sort = "spaces"
 show_agent_labels_on_pane_borders = true
 status_indicators = "symbols"
 
-pane_gaps = true                    # pane 紧贴，不留缝隙
+pane_gaps = true                     # pane 紧贴，不留缝隙
 hide_tab_bar_when_single_tab = false # 始终显示 tab bar（单 tab 时也显示，方便发现加 tab 入口）
-tab_bar_position = "top"            # tab bar 放顶部
+tab_bar_position = "top"             # tab bar 放顶部
 
 [theme]
 name = "tokyo-night"
@@ -52,4 +51,3 @@ height = "80%"
 key = "prefix+shift+o"
 type = "shell"
 command = 'explorer "%HERDR_ACTIVE_PANE_CWD%"'
-
