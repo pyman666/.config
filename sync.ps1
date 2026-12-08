@@ -47,8 +47,6 @@ $repo = $PSScriptRoot
 # Native (live) paths are the source of truth; the repo holds the backup.
 # Default direction copies native -> repo (push/backup). -Pull reverses it.
 $map = [ordered]@{
-  'codex/config.toml'  = Join-Path $env:USERPROFILE '.codex\config.toml'
-  'codex/models.json'  = Join-Path $env:USERPROFILE '.codex\models.json'
   'claude/settings.json' = Join-Path $env:USERPROFILE '.claude\settings.json'
   'opencode/opencode.json' = Join-Path $env:USERPROFILE '.config\opencode\opencode.json'
   'pi/models.json'     = Join-Path $env:USERPROFILE '.pi\agent\models.json'

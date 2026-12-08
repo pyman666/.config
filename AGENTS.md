@@ -13,20 +13,20 @@
 | nvim | 独立 repo `oh-my-Neovim`（`~/nvim` junction 到 `%LOCALAPPDATA%\nvim`），不并入、不用 submodule |
 | im-switch.vim / im-switch.nvim | 独立 repo，由 vim-plug / lazy.nvim 自动安装 |
 | vimrc / _ideavimrc / pwsh profile | dot-source 桩，repo 副本即活配置（见 §5） |
-| codex / claude / opencode / pi / vscode / windows-terminal / wezterm / herdr | `sync.ps1` 单向复制（见 §3） |
+| claude / opencode / pi / vscode / windows-terminal / wezterm / herdr | `sync.ps1` 单向复制（见 §3） |
 | zsh / kitty / ghostty | 纯参考（macOS/WSL），Windows 上无生效文件 |
 | git | **不同步**：`~/.gitconfig` 含公司内网地址和工作邮箱 |
 
 ## 2. 活配置位置
 
 - Vim：`~/.vimrc`、`~/_ideavimrc`、`~/vimfiles/`
-- codex / claude / pi：`~/.codex/`、`~/.claude/`、`~/.pi/`
+- claude / pi：`~/.claude/`、`~/.pi/`
 - opencode：`~/.config/opencode/`
 - VSCode：`%APPDATA%\Code\User\settings.json`
 - pwsh：`~/Documents/PowerShell/`（已做桩）；`~/Documents/WindowsPowerShell/`（5.1，仍是独立明文）
 - herdr：`%APPDATA%\herdr\config.toml`（Windows 不读 `~/.config/herdr/`）
 
-提交前注意 secret / 绝对路径：codex config.toml、claude/opencode settings 里的 key 已改为读环境变量，VSCode settings 有绝对路径。不要把明文 secret 提交进 repo。
+提交前注意 secret / 绝对路径：claude/opencode settings 里的 key 已改为读环境变量，VSCode settings 有绝对路径。不要把明文 secret 提交进 repo。
 
 ## 3. sync.ps1
 
@@ -36,7 +36,7 @@
 - `.\sync.ps1 -Pull`：repo → 活配置（新机/回滚用；会覆盖本机，跑前先 `-WhatIf`）
 - `-WhatIf` 只预览；`-Verbose` 额外列出已一致的文件
 
-覆盖：codex、claude、opencode、pi、vscode、windows-terminal、wezterm、herdr。
+覆盖：claude、opencode、pi、vscode、windows-terminal、wezterm、herdr。
 不在表里：pwsh / vim（桩）、git（含公司信息）、`claude/get-key.bat`（换机时手动放）。
 pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动、未 push、与远端差异。
 
@@ -65,7 +65,6 @@ pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动�
 | opencode | `opencode.json` 顶层 `"shell": "pwsh"` |
 | pi | `settings.json` 的 `shellPath`：`~/AppData/Local/Microsoft/WindowsApps/pwsh.exe`（不展开 `%LOCALAPPDATA%`） |
 | claude | `defaultShell: "powershell"` + `CLAUDE_CODE_USE_POWERSHELL_TOOL=1`；`permissions.allow` 需同时有 `PowerShell(...)` |
-| codex | 无配置键，自动选 PATH 里的 `pwsh` |
 | herdr | `[terminal] default_shell = "pwsh"`（`[[keys.command]]` 仍走 `cmd.exe /d /c`） |
 | wezterm | `config.default_prog = { 'pwsh.exe', '-NoLogo' }` |
 
@@ -74,7 +73,7 @@ pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动�
 ## 7. 硬约束
 
 - 每次 repo 配置改动或者本地配置改动，不自动进行 repo 和本地的 sync，用户自己 sync。
-- 未经用户确认，不要改各 app 的实际生效配置（`~/.vimrc`、`~/.codex/*`、`~/.claude/*`、`~/.config/opencode/*`、VSCode settings 等）。
+- 未经用户确认，不要改各 app 的实际生效配置（`~/.vimrc`、`~/.claude/*`、`~/.config/opencode/*`、VSCode settings 等）。
 - 不提交 secret 或机器专属绝对路径；必须纳入时先脱敏或放 `local/`。
 - 用户偏好：方案越简单越好，不引入不必要的工具、守护进程或复杂机制。
 - im-switch.vim / im-switch.nvim 两条底线：① 按 `Esc` 离开插入模式后必须是英文输入法；② Vim 全程不卡顿（只许异步 job，禁止同步 shell）。`/` `?` 搜索切中文也必须在这两条之下；`f{char}` 无法输入中文是固有取舍，不是 bug。

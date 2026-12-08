@@ -4,7 +4,7 @@
 
 ## 定位
 
-**backup 优先，不是一键部署。** Windows 上各 app 配置散落在 `%APPDATA%`、`~/.codex`、`~/.claude`、`~/Documents/PowerShell` 等各自目录，没有统一的 `~/.config`，所以做不到 Linux 那种 `git pull` 即全部生效。仓库作为唯一编辑入口和参考快照，换机时按需复制或跑同步脚本。
+**backup 优先，不是一键部署。** Windows 上各 app 配置散落在 `%APPDATA%`、`~/.claude`、`~/Documents/PowerShell` 等各自目录，没有统一的 `~/.config`，所以做不到 Linux 那种 `git pull` 即全部生效。仓库作为唯一编辑入口和参考快照，换机时按需复制或跑同步脚本。
 
 详细的设计决策与取舍见 [AGENTS.md](AGENTS.md)。
 
@@ -21,7 +21,7 @@
 
 **2. `sync.ps1` 单向复制（其余 app）**
 
-没有 include 机制的 app（codex / claude / opencode / pi / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
+没有 include 机制的 app（claude / opencode / pi / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
 
 ```powershell
 .\sync.ps1              # 本地 -> repo，备份活配置（日常操作）
@@ -45,4 +45,4 @@ pwsh / vim 的桩需要手动重建（pwsh 一个、vim 两个，见 AGENTS.md �
 
 - **不要把 secret 或机器专属绝对路径提交进仓库。** 含密钥的配置已改为读环境变量；如需纳入其他含 secret 文件，先脱敏或放 `local/` 并自己加 `.gitignore` 规则（当前是黑名单，不会自动忽略 `local/`）。
 - 新增要同步的文件，先加进 `sync.ps1` 的映射表才会被跟踪。
-- 各 agent（opencode / pi / claude / codex / herdr / wezterm）的 shell 已统一为 pwsh，机制和已知取舍见 AGENTS.md 第 10 节。
+- 各 agent（opencode / pi / claude / herdr / wezterm）的 shell 已统一为 pwsh，机制和已知取舍见 AGENTS.md 第 10 节。
