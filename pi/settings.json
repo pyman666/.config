@@ -1,6 +1,12 @@
 {
   "lastChangelogVersion": "1.7.0",
   "shellPath": "~/AppData/Local/Microsoft/WindowsApps/pwsh.exe",
+  "defaultTools": [
+    "read",
+    "powershell",
+    "edit",
+    "write"
+  ],
   "defaultProvider": "sensenova",
   "defaultModel": "sensenova-6.8-flash",
   "enabledModels": [
