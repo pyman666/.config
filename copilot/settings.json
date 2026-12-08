@@ -1,0 +1,39 @@
+{
+  "model": "auto",
+  "autoTier": "balance",
+  "continueOnAutoMode": true,
+  "stayInAutopilot": false,
+  "banner": "once",
+  "compactPaste": true,
+  "mouse": true,
+  "defaultMode": "interactive",
+  "defaultPermissionMode": "assisted",
+  "includeCoAuthoredBy": false,
+  "permissions": {
+    "allow": [
+      "Bash(git diff *)",
+      "Bash(python *)",
+      "Bash(pytest *)",
+      "Bash(pip *)",
+      "Bash(npm run *)",
+      "PowerShell(git diff *)",
+      "PowerShell(python *)",
+      "PowerShell(pytest *)",
+      "PowerShell(pip *)",
+      "PowerShell(npm run *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
+    ]
+  },
+  "footer": {
+    "showContextWindow": true,
+    "showQuota": true
+  }
+}

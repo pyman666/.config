@@ -14,6 +14,7 @@
 | im-switch.vim / im-switch.nvim | 独立 repo，由 vim-plug / lazy.nvim 自动安装 |
 | vimrc / _ideavimrc / pwsh profile | dot-source 桩，repo 副本即活配置（见 §5） |
 | claude / opencode / pi / vscode / windows-terminal / wezterm / herdr | `sync.ps1` 单向复制（见 §3） |
+| Copilot CLI | `copilot/settings.json` 由 `sync.ps1` 整文件复制（见 §3） |
 | zsh / kitty / ghostty | 纯参考（macOS/WSL），Windows 上无生效文件 |
 | git | **不同步**：`~/.gitconfig` 含公司内网地址和工作邮箱 |
 
@@ -21,6 +22,7 @@
 
 - Vim：`~/.vimrc`、`~/_ideavimrc`、`~/vimfiles/`
 - claude / pi：`~/.claude/`、`~/.pi/`
+- Copilot CLI：`~\.copilot\settings.json`（设置 `COPILOT_HOME` 时用该目录）
 - opencode：`~/.config/opencode/`
 - VSCode：`%APPDATA%\Code\User\settings.json`
 - pwsh：`~/Documents/PowerShell/`（已做桩）；`~/Documents/WindowsPowerShell/`（5.1，仍是独立明文）
@@ -36,9 +38,11 @@
 - `.\sync.ps1 -Pull`：repo → 活配置（新机/回滚用；会覆盖本机，跑前先 `-WhatIf`）
 - `-WhatIf` 只预览；`-Verbose` 额外列出已一致的文件
 
-覆盖：claude、opencode、pi、vscode、windows-terminal、wezterm、herdr。
+覆盖：claude、copilot、opencode、pi、vscode、windows-terminal、wezterm、herdr。
 不在表里：pwsh / vim（桩）、git（含公司信息）、`claude/get-key.bat`（换机时手动放）。
 pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动、未 push、与远端差异。
+
+Copilot CLI 的路径优先用 `COPILOT_HOME`，否则用 `~\.copilot`。`-Pull` 会整份覆盖设置（包括 Herdr hook）；备份后检查并脱敏 hook 中的机器专属路径。CLI 自管的 `config.json`、登录状态和会话数据不纳入同步。
 
 ## 4. .gitignore
 
@@ -54,7 +58,7 @@ pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动�
 | `~\.vimrc` | `source ~/Documents/Scripts/my-config/vim/.vimrc` |
 | `~\_ideavimrc` | `source ~/Documents/Scripts/my-config/vim/_ideavimrc`（IdeaVim 独立配置，**不** source `~/.vimrc`） |
 
-局限：只适用于支持 `source` / include 的 app；JSON/TOML 类只能走 sync.ps1。
+局限：只适用于支持 `source` / include 的 app；JSON/TOML 类走 `sync.ps1` 或手动合并。
 
 ## 6. shell 统一为 pwsh
 
@@ -65,6 +69,7 @@ pwsh 里另有 `config-drift`：一次看活配置 vs 仓库、未提交改动�
 | opencode | `opencode.json` 顶层 `"shell": "pwsh"` |
 | pi | `settings.json` 的 `shellPath`：`~/AppData/Local/Microsoft/WindowsApps/pwsh.exe`（不展开 `%LOCALAPPDATA%`） |
 | claude | `defaultShell: "powershell"` + `CLAUDE_CODE_USE_POWERSHELL_TOOL=1`；`permissions.allow` 需同时有 `PowerShell(...)` |
+| Copilot CLI | Windows 优先用 `PATH` 上的 `pwsh.exe`，找不到则用 Windows PowerShell 5.1；`powershellFlags` 只控制启动参数。沙箱不支持 Microsoft Store 版 pwsh |
 | herdr | `[terminal] default_shell = "pwsh"`（`[[keys.command]]` 仍走 `cmd.exe /d /c`） |
 | wezterm | `config.default_prog = { 'pwsh.exe', '-NoLogo' }` |
 

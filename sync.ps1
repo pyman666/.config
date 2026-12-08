@@ -42,12 +42,14 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $repo = $PSScriptRoot
+$copilotHome = if ($env:COPILOT_HOME) { $env:COPILOT_HOME } else { Join-Path $env:USERPROFILE '.copilot' }
 
 # repo-relative path -> native absolute path.
 # Native (live) paths are the source of truth; the repo holds the backup.
 # Default direction copies native -> repo (push/backup). -Pull reverses it.
 $map = [ordered]@{
   'claude/settings.json' = Join-Path $env:USERPROFILE '.claude\settings.json'
+  'copilot/settings.json' = Join-Path $copilotHome 'settings.json'
   'opencode/opencode.json' = Join-Path $env:USERPROFILE '.config\opencode\opencode.json'
   'pi/models.json'     = Join-Path $env:USERPROFILE '.pi\agent\models.json'
   'pi/settings.json'   = Join-Path $env:USERPROFILE '.pi\agent\settings.json'

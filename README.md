@@ -4,13 +4,11 @@
 
 ## 定位
 
-**backup 优先，不是一键部署。** Windows 上各 app 配置散落在 `%APPDATA%`、`~/.claude`、`~/Documents/PowerShell` 等各自目录，没有统一的 `~/.config`，所以做不到 Linux 那种 `git pull` 即全部生效。仓库作为唯一编辑入口和参考快照，换机时按需复制或跑同步脚本。
+**backup 优先，不是一键部署。** Windows 上各 app 配置散落在 `%APPDATA%`、`~/.claude`、`~/Documents/PowerShell` 等各自目录，没有统一的 `~/.config`，所以做不到 Linux 那种 `git pull` 即全部生效。仓库用作备份和参考，换机时按需恢复。
 
 详细的设计决策与取舍见 [AGENTS.md](AGENTS.md)。
 
 ## 同步方式
-
-配置分两类，对应两种机制：
 
 **1. dot-source 桩（改 repo 保存即生效）**
 
@@ -19,9 +17,9 @@
 - pwsh profile：`~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1` → `pwsh/Microsoft.PowerShell_profile.ps1`
 - vimrc：`~\.vimrc` → `vim/.vimrc`；`~\_ideavimrc` → `vim/_ideavimrc`（IdeaVim 独立配置，不 source `.vimrc`）
 
-**2. `sync.ps1` 单向复制（其余 app）**
+**2. `sync.ps1` 单向复制**
 
-没有 include 机制的 app（claude / opencode / pi / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
+没有 include 机制的 app（claude / copilot / opencode / pi / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
 
 ```powershell
 .\sync.ps1              # 本地 -> repo，备份活配置（日常操作）
@@ -30,6 +28,10 @@
 ```
 
 脚本**从不自动 commit**，备份跑完按提示 review diff 再手动提交。
+
+**Copilot CLI**
+
+[`copilot/settings.json`](copilot/settings.json) 开启页脚的上下文用量和 Copilot 套餐用量，并关闭提交时自动添加的 `Co-authored-by` trailer。`sync.ps1` 对应 `~\.copilot\settings.json`（如设置了 `COPILOT_HOME`，则用该目录下的 `settings.json`）。与其他配置一样整文件复制：`-Pull` 会覆盖已有设置和 Herdr hook；备份后需检查 hook 中的机器专属绝对路径，不要直接提交。CLI 管理的 `config.json`、登录状态和会话不入库。
 
 ## 换机恢复
 
@@ -44,5 +46,5 @@ pwsh / vim 的桩需要手动重建（pwsh 一个、vim 两个，见 AGENTS.md �
 ## 注意
 
 - **不要把 secret 或机器专属绝对路径提交进仓库。** 含密钥的配置已改为读环境变量；如需纳入其他含 secret 文件，先脱敏或放 `local/` 并自己加 `.gitignore` 规则（当前是黑名单，不会自动忽略 `local/`）。
-- 新增要同步的文件，先加进 `sync.ps1` 的映射表才会被跟踪。
-- 各 agent（opencode / pi / claude / herdr / wezterm）的 shell 已统一为 pwsh，机制和已知取舍见 AGENTS.md 第 10 节。
+- 只有 `sync.ps1` 映射表中的文件会由脚本复制。
+- 各工具选择 pwsh 的机制和限制见 AGENTS.md 第 6 节。
