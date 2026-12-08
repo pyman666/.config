@@ -1,4 +1,5 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "apiKeyHelper": "%USERPROFILE%/.claude/get-key.bat",
   "env": {
     "ANTHROPIC_BASE_URL": "https://token.sensenova.ai",
@@ -10,7 +11,7 @@
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",
     "DISABLE_AUTOUPDATER": "1"
   },
-  "disableDeepLinkRegistration": true,
+  "disableDeepLinkRegistration": "disable",
   "includeCoAuthoredBy": false,
   "attribution": {
     "commit": "",
@@ -18,18 +19,29 @@
   },
   "permissions": {
     "allow": [
-      "Bash(git *)",
+      "Bash(git diff *)",
       "Bash(python *)",
       "Bash(pytest *)",
       "Bash(pip *)",
-      "PowerShell(git *)",
+      "Bash(npm run *)",
+      "PowerShell(git diff *)",
       "PowerShell(python *)",
       "PowerShell(pytest *)",
-      "PowerShell(pip *)"
+      "PowerShell(pip *)",
+      "PowerShell(npm run *)"
     ],
-    "deny": []
+    "ask": [
+      "Bash(git push *)",
+      "PowerShell(git push *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)"
+    ]
   },
   "model": "opus",
+  "editorMode": "vim",
   "enabledPlugins": {
     "jdtls-lsp@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
