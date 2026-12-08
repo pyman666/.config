@@ -41,7 +41,6 @@
     ]
   },
   "model": "opus",
-  "editorMode": "vim",
   "enabledPlugins": {
     "jdtls-lsp@claude-plugins-official": true,
     "playwright@claude-plugins-official": true,
