@@ -41,10 +41,6 @@
 
 脚本**从不自动 commit**，备份跑完按提示 review diff 再手动提交。
 
-**Copilot CLI**
-
-[`copilot/settings.json`](copilot/settings.json) 开启页脚的上下文用量和 Copilot 套餐用量，并关闭提交时自动添加的 `Co-authored-by` trailer。`sync.ps1` 对应 `~\.copilot\settings.json`（如设置了 `COPILOT_HOME`，则用该目录下的 `settings.json`）。与其他配置一样整文件复制：`-Pull` 会覆盖已有设置和 Herdr hook；备份后需检查 hook 中的机器专属绝对路径，不要直接提交。CLI 管理的 `config.json`、登录状态和会话不入库。
-
 ## 启动画面
 
 pwsh 交互式启动时先打印盘龙 ASCII（图案与 nvim dashboard 的 header 同源，见 [`pwsh/dragon.txt`](pwsh/dragon.txt)），右侧竖排两列、右起读「昭昭日月 / 故国有明」。上图为实际效果。
