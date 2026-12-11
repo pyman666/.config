@@ -96,6 +96,51 @@ Set-PSReadLineOption -Colors @{
 # 设置命令别名
 Set-Alias lg lazygit
 
+# 启动画面
+# logo 内容和 nvim dashboard 的 header 同源，图案放在本目录 dragon.txt。
+# 只在交互式终端打印：agent 工具 / 重定向输出里不跑，避免污染命令输出。
+if ($profileInteractive -and (Test-Path "$PSScriptRoot\dragon.txt")) {
+    $BannerArt = "$PSScriptRoot\dragon.txt"
+
+    function Show-Banner {
+        $esc = [char]27
+        $red = "$esc[38;2;255;85;85m"
+        $gold = "$esc[38;2;224;175;104m"
+        $reset = "$esc[0m"
+        # 行号是 0 基：传统竖排右起（右列昭昭日月、左列故国有明），每列右边加 | 边框
+        $motto = @{ 10 = '故| 昭|'; 11 = '国| 昭|'; 12 = '有| 日|'; 13 = '明| 月|' }
+        $art = ((Get-Content $BannerArt -Raw) -replace '\s+$', '') -split "\r?\n"
+        for ($i = 0; $i -lt $art.Count; $i++) {
+            $line = "{0}{1}{2}" -f $red, $art[$i].PadRight(60), $reset
+            if ($motto.ContainsKey($i)) {
+                Write-Host ("{0}    {1}{2}{3}" -f $line, $gold, $motto[$i], $reset)
+            } else {
+                Write-Host $line
+            }
+        }
+    }
+
+    Show-Banner
+
+    # clear / cls 清屏后把 logo 打回来。先存下原生 Clear-Host，
+    # 避免重复 dot-source 本 profile 时把包装函数捕获成“自己”导致递归。
+    if (-not $originalClearHost) {
+        $originalClearHost = (Get-Command Clear-Host).ScriptBlock
+    }
+    function Clear-Host {
+        & $originalClearHost
+        Show-Banner
+    }
+
+    # Ctrl+L 走同一条路：把 clear 塞进输入行并回车，清屏后正常重绘提示符
+    Set-PSReadLineKeyHandler -Chord 'Ctrl+l' -ScriptBlock {
+        param($key, $arg)
+        [Microsoft.PowerShell.PSConsoleReadLine]::RevertLine()
+        [Microsoft.PowerShell.PSConsoleReadLine]::Insert('clear')
+        [Microsoft.PowerShell.PSConsoleReadLine]::AcceptLine()
+    }
+}
+
 # ============================================================================
 # CLI 工具集成（带守卫：未安装就跳过，不报错；装上后重开 shell 自动生效）
 # ============================================================================
