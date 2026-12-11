@@ -6,6 +6,7 @@ onboarding = false
 
 [terminal]
 new_cwd = "follow" # 新 pane 继承当前目录
+default_shell = "pwsh"
 
 [ui]
 agent_panel_sort = "spaces"
