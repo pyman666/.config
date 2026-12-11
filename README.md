@@ -3,14 +3,13 @@
 <div align="center">
   <img src="https://pbs.twimg.com/media/HZPS1iAbgAAUZlH?format=png&name=large" alt="pwsh 启动画面" width="800" />
   <br />
-  <sub>Windows Terminal + pwsh：盘龙 ASCII + 竖排「昭昭日月 / 故国有明」</sub>
 </div>
 
 <div align="center">
   <img src="https://img.shields.io/badge/PowerShell-7%2B-5391FE?logo=powershell&logoColor=white" alt="PowerShell" />
-  <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Windows" />
+  <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Terminal" />
   <img src="https://img.shields.io/badge/Vim-%E2%9C%93-019733?logo=vim&logoColor=white" alt="Vim" />
-  <img src="https://img.shields.io/badge/Git-backup-F05032?logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Git-backup-F05032?logo=git&logoColor=white" alt="Agent" />
 </div>
 
 个人配置的 git 备份与同步仓库。Windows 为主，兼顾 macOS / Linux 参考。
