@@ -97,10 +97,10 @@ Set-PSReadLineOption -Colors @{
 Set-Alias lg lazygit
 
 # 启动画面
-# logo 内容和 nvim dashboard 的 header 同源，图案放在本目录 dragon.txt。
+# logo 内容和 nvim dashboard 的 header 同源，图案放在本目录 loong.txt。
 # 只在交互式终端打印：agent 工具 / 重定向输出里不跑，避免污染命令输出。
-if ($profileInteractive -and (Test-Path "$PSScriptRoot\dragon.txt")) {
-    $BannerArt = "$PSScriptRoot\dragon.txt"
+if ($profileInteractive -and (Test-Path "$PSScriptRoot\loong.txt")) {
+    $BannerArt = "$PSScriptRoot\loong.txt"
 
     function Show-Banner {
         $esc = [char]27

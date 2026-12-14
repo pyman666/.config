@@ -43,7 +43,7 @@
 
 ## 启动画面
 
-pwsh 交互式启动时先打印盘龙 ASCII（图案与 nvim dashboard 的 header 同源，见 [`pwsh/dragon.txt`](pwsh/dragon.txt)），右侧竖排两列、右起读「昭昭日月 / 故国有明」。上图为实际效果。
+pwsh 交互式启动时先打印盘龙 ASCII（图案与 nvim dashboard 的 header 同源，见 [`pwsh/loong.txt`](pwsh/loong.txt)），右侧竖排两列、右起读「昭昭日月 / 故国有明」。上图为实际效果。
 
 - 颜色：龙 `#ff5555`，字 `#e0af68`。
 - `clear` / `cls` / `Ctrl+L` 清屏后自动重打。
