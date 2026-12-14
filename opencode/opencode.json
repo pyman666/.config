@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "sensenova/sensenova-6.8-flash",
+  "model": "sensenova/sensenova-6.9-flash",
   "instructions": [
     "AGENTS.md"
   ],
@@ -15,6 +15,21 @@
         "baseURL": "https://token.sensenova.ai/v1"
       },
       "models": {
+        "sensenova-6.9-flash": {
+          "name": "SenseNova 6.9 Flash",
+          "capabilities": {
+            "reasoning": {
+              "supported": true
+            }
+          },
+          "limit": {
+            "context": 262144,
+            "output": 65536
+          },
+          "body": {
+            "effort": "high"
+          }
+        },
         "sensenova-6.8-flash": {
           "name": "SenseNova 6.8 Flash",
           "capabilities": {
@@ -171,7 +186,7 @@
       "disabled": false
     },
     "title": {
-      "model": "sensenova/sensenova-6.8-flash"
+      "model": "sensenova/sensenova-6.9-flash"
     }
   }
 }

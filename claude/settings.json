@@ -3,8 +3,8 @@
   "apiKeyHelper": "%USERPROFILE%/.claude/get-key.bat",
   "env": {
     "ANTHROPIC_BASE_URL": "https://token.sensenova.ai",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "sensenova-6.8-flash",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "sensenova-6.8-flash",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "sensenova-6.9-flash",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "sensenova-6.9-flash",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "sensenova-6.8-flash-lite",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",

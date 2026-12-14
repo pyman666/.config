@@ -9,6 +9,21 @@
       },
       "models": [
         {
+          "id": "sensenova-6.9-flash",
+          "name": "SenseNova 6.9 Flash",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "thinkingLevelMap": {
+            "off": "none",
+            "max": "xhigh"
+          }
+        },
+        {
           "id": "sensenova-6.8-flash",
           "name": "SenseNova 6.8 Flash",
           "reasoning": true,

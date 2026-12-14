@@ -8,7 +8,7 @@
     "write"
   ],
   "defaultProvider": "sensenova",
-  "defaultModel": "sensenova-6.8-flash",
+  "defaultModel": "sensenova-6.9-flash",
   "enabledModels": [
     "sensenova/*",
     "openrouter/free",
