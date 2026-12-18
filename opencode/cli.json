@@ -1,0 +1,14 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "keybinds": {
+    "session.toggle.thinking": "<leader>k"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "hide"
+  },
+  "diffs": { "wrap": "word" },
+  "animations": true,
+  "plugins": ["./herdr-opencode"]
+}

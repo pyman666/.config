@@ -1,11 +1,6 @@
 # oh-my-Config
 
 <div align="center">
-  <img src="https://pbs.twimg.com/media/HZPS1iAbgAAUZlH?format=png&name=large" alt="pwsh 启动画面" width="800" />
-  <br />
-</div>
-
-<div align="center">
   <img src="https://img.shields.io/badge/PowerShell-7%2B-5391FE?logo=powershell&logoColor=white" alt="PowerShell" />
   <img src="https://img.shields.io/badge/Windows-11-0078D4?logo=windows&logoColor=white" alt="Windows" />
   <img src="https://img.shields.io/badge/Vim-%E2%9C%93-019733?logo=vim&logoColor=white" alt="Vim" />
