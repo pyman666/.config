@@ -3,13 +3,15 @@
   "apiKeyHelper": "%USERPROFILE%/.claude/get-key.bat",
   "model": "opus",
   "modelOverrides": {
-    "claude-opus-4-6": "sensenova-6.9-flash"
+    "claude-opus-4-6": "sensenova-6.9-flash",
+    "claude-sonnet-4-5": "sensenova-6.8-flash",
+    "claude-haiku-4-5": "sensenova-6.8-flash-lite"
   },
   "env": {
     "ANTHROPIC_BASE_URL": "https://token.sensenova.ai",
     "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-4-6[1m]",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "sensenova-6.9-flash",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "sensenova-6.8-flash-lite",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-4-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-4-5",
     "CLAUDE_CODE_ATTRIBUTION_HEADER": "0",
     "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
     "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1",

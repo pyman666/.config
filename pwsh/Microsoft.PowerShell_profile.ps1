@@ -7,6 +7,7 @@ $env:POSH_THEMES_PATH = Join-Path $ompPackage.FullName "themes"  # 设置主题�
 $env:HTTP_PROXY="http://127.0.0.1:3128"
 $env:HTTPS_PROXY="http://127.0.0.1:3128"
 $env:NODE_USE_ENV_PROXY="1"
+$env:CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING="1"
 
 $OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
