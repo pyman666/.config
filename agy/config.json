@@ -8,18 +8,9 @@
   "userSettings": {
 	"globalPermissionGrants": {
 	  "allow": [
-		"command(git diff)",
-		"command(python)",
-		"command(pytest)",
-		"command(pip)",
-		"command(npm run)",
-		"command(nvim)",
-		"unsandboxed(git diff)",
-		"unsandboxed(python)",
-		"unsandboxed(pytest)",
-		"unsandboxed(pip)",
-		"unsandboxed(npm run)",
-		"unsandboxed(nvim)"
+		"write_file(*)",
+		"command(regex:(?is)^(git|python3?|py|pytest|pip3?|npm|nvim|rg)\\b.*)",
+		"unsandboxed(regex:(?is)^(git|python3?|py|pytest|pip3?|npm|nvim|rg)\\b.*)"
 	  ],
 	  "deny": [
 		"read_file(.env)",
@@ -29,8 +20,8 @@
 		"read_file(secrets)"
 	  ],
 	  "ask": [
-		"command(git push)",
-		"unsandboxed(git push)"
+		"command(regex:(?is)^git\\b.*\\bpush\\b.*)",
+		"unsandboxed(regex:(?is)^git\\b.*\\bpush\\b.*)"
 	  ]
 	}
   }
