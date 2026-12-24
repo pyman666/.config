@@ -1,0 +1,37 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "plugins": {
+	"swarm": {
+	  "enabled": true
+	}
+  },
+  "userSettings": {
+	"globalPermissionGrants": {
+	  "allow": [
+		"command(git diff)",
+		"command(python)",
+		"command(pytest)",
+		"command(pip)",
+		"command(npm run)",
+		"command(nvim)",
+		"unsandboxed(git diff)",
+		"unsandboxed(python)",
+		"unsandboxed(pytest)",
+		"unsandboxed(pip)",
+		"unsandboxed(npm run)",
+		"unsandboxed(nvim)"
+	  ],
+	  "deny": [
+		"read_file(.env)",
+		"read_file(.env.local)",
+		"read_file(.env.development)",
+		"read_file(.env.production)",
+		"read_file(secrets)"
+	  ],
+	  "ask": [
+		"command(git push)",
+		"unsandboxed(git push)"
+	  ]
+	}
+  }
+}
