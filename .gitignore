@@ -6,7 +6,3 @@
 .idea/
 .vscode/
 
-*.md
-!README.md
-!README.zh-CN.md
-!GEMINI.md
