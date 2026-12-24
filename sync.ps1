@@ -53,6 +53,8 @@ $map = [ordered]@{
   'opencode/opencode.json' = Join-Path $env:USERPROFILE '.config\opencode\opencode.json'
   'pi/models.json'     = Join-Path $env:USERPROFILE '.pi\agent\models.json'
   'pi/settings.json'   = Join-Path $env:USERPROFILE '.pi\agent\settings.json'
+  'agy/config.json'   = Join-Path $env:USERPROFILE '.gemini\config\config.json'
+  'agy/GEMINI.md'   = Join-Path $env:USERPROFILE '.gemini\config\GEMINI.md'
   'vscode/settings.json' = Join-Path $env:APPDATA 'Code\User\settings.json'
   # 'git/gitconfig' intentionally NOT synced: the live ~/.gitconfig contains
   # Bosch-internal URLs and a work email that must not land in the personal
@@ -66,7 +68,7 @@ $map = [ordered]@{
 
 # pwsh profile and vimrc are NOT in this table: they are deployed as one-line
 # dot-source stubs that point at the repo copy, so the repo file is the live
-# one and needs no syncing. See AGENTS.md section 9.
+# one and needs no syncing. See AGENTS.md section 5.
 
 function Test-SameFile([string]$a, [string]$b) {
   if (-not (Test-Path $a) -or -not (Test-Path $b)) { return $false }

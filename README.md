@@ -13,8 +13,6 @@
 
 **backup 优先，不是一键部署。** Windows 上各 app 配置散落在 `%APPDATA%`、`~/.claude`、`~/Documents/PowerShell` 等各自目录，没有统一的 `~/.config`，所以做不到 Linux 那种 `git pull` 即全部生效。仓库用作备份和参考，换机时按需恢复。
 
-详细的设计决策与取舍见 [AGENTS.md](AGENTS.md)。
-
 ## 同步方式
 
 **1. dot-source 桩（改 repo 保存即生效）**
@@ -26,7 +24,7 @@
 
 **2. `sync.ps1` 单向复制**
 
-没有 include 机制的 app（claude / copilot / opencode / pi / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
+没有 include 机制的 app（claude / copilot / opencode / pi / agy / vscode / windows-terminal / wezterm / herdr）走脚本单向复制。方向遵循 git 语义：**本地是活配置、repo 是备份**。`git/gitconfig` 刻意不同步（含公司内网地址和工作邮箱）。
 
 ```powershell
 .\sync.ps1              # 本地 -> repo，备份活配置（日常操作）
@@ -36,15 +34,6 @@
 
 脚本**从不自动 commit**，备份跑完按提示 review diff 再手动提交。
 
-## 启动画面
-
-pwsh 交互式启动时先打印盘龙 ASCII（图案与 nvim dashboard 的 header 同源，见 [`pwsh/loong.txt`](pwsh/loong.txt)），右侧竖排两列、右起读「昭昭日月 / 故国有明」。上图为实际效果。
-
-- 颜色：龙 `#ff5555`，字 `#e0af68`。
-- `clear` / `cls` / `Ctrl+L` 清屏后自动重打。
-- 只在交互式终端显示；agent 工具、重定向输出不打印，避免污染命令结果。
-- 逻辑在 [`pwsh/Microsoft.PowerShell_profile.ps1`](pwsh/Microsoft.PowerShell_profile.ps1) 的 `Show-Banner`。
-
 ## 换机恢复
 
 ```powershell
@@ -53,7 +42,7 @@ cd ~/Documents/Scripts/my-config
 .\sync.ps1 -Pull     # 把 repo 副本铺到各原生路径（默认方向是反向备份，别用错）
 ```
 
-pwsh / vim 的桩需要手动重建（pwsh 一个、vim 两个，见 AGENTS.md 第 9 节）。nvim 是独立 repo `oh-my-Neovim`，单独 clone。
+pwsh / vim 的桩需要手动重建。
 
 ## 注意
 
