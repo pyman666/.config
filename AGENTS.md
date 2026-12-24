@@ -1,4 +1,4 @@
-# AGENTS.md — oh-my-Config 仓库上下文
+# oh-my-Config
 
 远端：`https://github.com/pyman666/.config.git`（私有，按私有仓库对待）。
 本仓库是各 app 配置的 **git 备份/参考**，不是一键部署。变更历史看 `git log`。
